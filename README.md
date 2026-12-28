@@ -2,6 +2,8 @@
 
 Pega un SMS, WhatsApp o enlace sospechoso y la web te dice si parece estafa **y por qué**. Está pensada para Perú: reconoce imitaciones de bancos, Yape, Plin, SUNAT, RENIEC y Serpost.
 
+**Pruébala aquí: https://es-estafa-alpha.vercel.app**
+
 ## Qué hace
 
 - **Subraya las partes sospechosas** del mensaje. Al tocarlas, explica el truco.
