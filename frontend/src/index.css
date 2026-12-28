@@ -15,6 +15,14 @@
   --color-medio: #8f5200;
   --color-bajo: #2b5c8a;
   --color-nada: #4c5d6d;
+
+  /* Crea la clase animate-llenar: la barra crece desde 0 hasta su ancho final. */
+  --animate-llenar: llenar 900ms ease-out;
+  @keyframes llenar {
+    from {
+      width: 0;
+    }
+  }
 }
 
 @layer base {
