@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Cada color crea sus clases: --color-tinta permite usar text-tinta y bg-tinta. */
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  --color-fondo: #e6ecf1;
+  --color-tinta: #14212e;
+  --color-suave: #4c5d6d;
+  --color-linea: #c3ced8;
+  --color-foco: #4b8fd0;
+
+  --color-alto: #b3201b;
+  --color-medio: #8f5200;
+  --color-bajo: #2b5c8a;
+  --color-nada: #4c5d6d;
+}
+
+@layer base {
+  body {
+    @apply bg-fondo text-tinta text-[17px] leading-normal;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-foco;
+  }
+}
