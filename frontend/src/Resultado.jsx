@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import MensajeSubrayado from "./MensajeSubrayado.jsx";
 
 const NIVELES = {
   ALTO: {
@@ -54,6 +55,7 @@ export default function Resultado({ datos }) {
       <div className="px-6 pt-5 pb-6">
         {datos.motivos.length > 0 && (
           <>
+            <MensajeSubrayado fragmentos={datos.fragmentos} />
             <h3 className="mb-1.5 font-bold">Por qué</h3>
             {/* React escribe {motivo} como texto: no puede ejecutar código aquí. */}
             <ul className="mb-5 list-disc pl-5">
