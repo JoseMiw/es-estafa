@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import EnlaceDesarmado from "./EnlaceDesarmado.jsx";
+import Medidor from "./Medidor.jsx";
 import MensajeSubrayado from "./MensajeSubrayado.jsx";
 
 const NIVELES = {
@@ -54,6 +55,7 @@ export default function Resultado({ datos }) {
       </div>
 
       <div className="px-6 pt-5 pb-6">
+        <Medidor puntaje={datos.puntaje} color={color} />
         {datos.motivos.length > 0 && (
           <>
             <MensajeSubrayado fragmentos={datos.fragmentos} />
