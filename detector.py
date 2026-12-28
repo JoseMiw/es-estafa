@@ -1,4 +1,6 @@
 """Une el análisis de enlaces y de texto en un puntaje de 0 a 100."""
+import re
+
 from enlaces import analizar_enlace, extraer, revisar_marca
 from texto import analizar_texto
 
@@ -19,17 +21,51 @@ PUNTOS = {
 
 
 def separar_enlaces(mensaje):
-    """Devuelve (enlaces, texto sin los enlaces)."""
-    enlaces, palabras = [], []
-    for palabra in mensaje.split():
+    """Devuelve (enlaces, texto sin los enlaces, posiciones).
+
+    Cada enlace es (enlace, inicio, fin). posiciones[i] dice en qué parte
+    del mensaje original está la letra i del texto.
+    """
+    enlaces, palabras, posiciones = [], [], []
+    for m in re.finditer(r"\S+", mensaje):  # \S+ es cada palabra, sin espacios
+        palabra = m.group()
         limpia = palabra.strip(".,;:!?¡¿()\"'<>")
         es_correo = "@" in limpia and "://" not in limpia
         partes = extraer(limpia)
         if partes.domain and partes.suffix and not es_correo:
-            enlaces.append(limpia)
+            inicio = m.start() + palabra.index(limpia)
+            enlaces.append((limpia, inicio, inicio + len(limpia)))
         else:
             palabras.append(palabra)
-    return enlaces, " ".join(palabras)
+            # Las letras de la palabra y, además, el espacio que va después.
+            posiciones.extend(range(m.start(), m.end() + 1))
+    return enlaces, " ".join(palabras), posiciones
+
+
+def fragmentar(mensaje, marcas):
+    """Parte el mensaje en trozos y dice qué señales tiene cada uno.
+
+    Cada marca es (tipo, explicación, inicio, fin).
+    """
+    # Cortamos donde empieza o termina alguna marca.
+    cortes = {0, len(mensaje)}
+    for _, _, inicio, fin in marcas:
+        cortes |= {inicio, fin}
+    cortes = sorted(cortes)
+
+    fragmentos = []
+    for desde, hasta in zip(cortes, cortes[1:]):
+        señales = []
+        for tipo, explicacion, inicio, fin in marcas:
+            señal = {"tipo": tipo, "explicacion": explicacion}
+            if inicio <= desde and hasta <= fin and señal not in señales:
+                señales.append(señal)
+
+        if fragmentos and fragmentos[-1]["señales"] == señales:
+            fragmentos[-1]["texto"] += mensaje[desde:hasta]
+        else:
+            fragmentos.append({"texto": mensaje[desde:hasta], "señales": señales})
+    return fragmentos
 
 
 def nivel(puntaje):
@@ -43,25 +79,35 @@ def nivel(puntaje):
 
 
 def analizar_mensaje(mensaje):
-    enlaces, texto = separar_enlaces(mensaje)
+    enlaces, texto, posiciones = separar_enlaces(mensaje)
 
     señales = analizar_texto(texto)
 
     # Que una página oficial te pida ingresar tu clave es normal.
-    if enlaces and all(revisar_marca(e)[0] == "oficial" for e in enlaces):
+    if enlaces and all(revisar_marca(e)[0] == "oficial" for e, _, _ in enlaces):
         señales = [s for s in señales if s[0] != "pide_datos"]
 
-    for enlace in enlaces:
-        señales += analizar_enlace(enlace)
+    motivos = [(tipo, explicacion) for tipo, explicacion, _ in señales]
+    marcas = [
+        (tipo, explicacion, posiciones[inicio], posiciones[fin])
+        for tipo, explicacion, tramos in señales
+        for inicio, fin in tramos
+    ]
+
+    for enlace, inicio, fin in enlaces:
+        for tipo, explicacion in analizar_enlace(enlace):
+            motivos.append((tipo, explicacion))
+            marcas.append((tipo, explicacion, inicio, fin))
 
     # Cada tipo de señal suma una sola vez, aunque se repita.
-    tipos = {tipo for tipo, _ in señales}
+    tipos = {tipo for tipo, _ in motivos}
     puntaje = min(100, sum(PUNTOS[tipo] for tipo in tipos))
 
     return {
         "puntaje": puntaje,
         "nivel": nivel(puntaje),
-        "motivos": [explicacion for _, explicacion in señales],
+        "motivos": [explicacion for _, explicacion in motivos],
+        "fragmentos": fragmentar(mensaje, marcas),
     }
 
 

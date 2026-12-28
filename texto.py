@@ -64,16 +64,34 @@ SEÑALES = {
 
 
 def limpiar(texto):
-    """'¡Última Contraseña!' -> '¡ultima contrasena!'"""
-    separado = unicodedata.normalize("NFD", texto.lower())
-    return "".join(c for c in separado if unicodedata.category(c) != "Mn")
+    """'¡Última!' -> ('¡ultima!', posiciones).
+
+    posiciones[i] dice de qué letra del texto original salió la letra i.
+    """
+    letras, posiciones = [], []
+    for i, original in enumerate(texto):
+        for c in unicodedata.normalize("NFD", original.lower()):
+            if unicodedata.category(c) != "Mn":  # "Mn" son las tildes sueltas
+                letras.append(c)
+                posiciones.append(i)
+    posiciones.append(len(texto))  # para coincidencias que llegan hasta el final
+    return "".join(letras), posiciones
 
 
 def analizar_texto(texto):
-    """Devuelve una lista de (señal, explicación)."""
-    limpio = limpiar(texto)
-    return [
-        (señal, explicacion)
-        for señal, (explicacion, patrones) in SEÑALES.items()
-        if any(re.search(patron, limpio) for patron in patrones)
-    ]
+    """Devuelve una lista de (señal, explicación, tramos).
+
+    Cada tramo es (inicio, fin): dónde está la señal dentro del texto.
+    """
+    limpio, posiciones = limpiar(texto)
+    encontradas = []
+    for señal, (explicacion, patrones) in SEÑALES.items():
+        tramos = [
+            (posiciones[m.start()], posiciones[m.end()])
+            for patron in patrones
+            # \w* completa la palabra: marca "inmediatamente", no solo "inmediat".
+            for m in re.finditer(patron + r"\w*", limpio)
+        ]
+        if tramos:
+            encontradas.append((señal, explicacion, tramos))
+    return encontradas
