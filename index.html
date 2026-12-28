@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Es estafa? Revisa un mensaje sospechoso</title>
+<style>
+  :root {
+    --fondo: #e6ecf1; --tinta: #14212e; --suave: #4c5d6d; --burbuja: #ffffff;
+    --linea: #c3ced8; --accion: #14212e;
+    --alto: #b3201b; --medio: #8f5200; --bajo: #2b5c8a; --nada: #4c5d6d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--tinta);
+    font: 17px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: clamp(2.4rem, 9vw, 3.8rem); line-height: 1; letter-spacing: -.035em; margin: 0 0 12px; }
+  .intro { color: var(--suave); margin: 0 0 28px; max-width: 46ch; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  textarea {
+    width: 100%; min-height: 140px; padding: 16px 18px; resize: vertical;
+    font: inherit; color: inherit; background: var(--burbuja);
+    border: 1px solid var(--linea); border-radius: 20px 20px 20px 4px;
+  }
+  :focus-visible { outline: 3px solid #4b8fd0; outline-offset: 2px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 14px; }
+  button { font: inherit; cursor: pointer; }
+  .principal {
+    background: var(--accion); color: #fff; border: 0; border-radius: 999px;
+    padding: 12px 26px; font-weight: 600;
+  }
+  .principal:disabled { opacity: .55; cursor: wait; }
+  .ejemplo { background: none; border: 0; padding: 8px 0; color: var(--suave); text-decoration: underline; text-underline-offset: 3px; }
+  #resultado { margin-top: 32px; background: var(--burbuja); border-radius: 20px; overflow: hidden; }
+  .veredicto { background: var(--color); color: #fff; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .veredicto h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  .puntaje { font-size: 2.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .puntaje small { font-size: .95rem; font-weight: 400; }
+  .detalle { padding: 20px 24px 24px; }
+  .detalle h3 { font-size: 1rem; margin: 0 0 6px; }
+  .detalle ul { margin: 0 0 20px; padding-left: 20px; }
+  .detalle li { margin: 4px 0; overflow-wrap: anywhere; }
+  .detalle p { margin: 0; }
+  .error { color: var(--alto); font-weight: 600; }
+  footer { margin-top: 36px; color: var(--suave); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Es estafa?</h1>
+  <p class="intro">Pega el SMS, WhatsApp o enlace que te llegó. Te decimos qué tiene de sospechoso y qué hacer.</p>
+
+  <form id="formulario">
+    <label for="mensaje">Mensaje que recibiste</label>
+    <textarea id="mensaje" maxlength="2000" required></textarea>
+    <div class="acciones">
+      <button class="principal" id="boton">Revisar mensaje</button>
+      <button class="ejemplo" type="button" id="ejemplo">Probar con un ejemplo</button>
+    </div>
+  </form>
+
+  <p id="error" class="error" role="alert"></p>
+
+  <section id="resultado" aria-live="polite" hidden>
+    <div class="veredicto">
+      <h2 id="titulo"></h2>
+      <div class="puntaje"><span id="puntaje"></span><small>/100</small></div>
+    </div>
+    <div class="detalle">
+      <div id="bloque-motivos">
+        <h3>Por qué</h3>
+        <ul id="motivos"></ul>
+      </div>
+      <h3>Qué hacer</h3>
+      <p id="consejo"></p>
+    </div>
+  </section>
+
+  <footer>No guardamos tu mensaje ni abrimos los enlaces. Esta herramienta puede equivocarse: ante la duda, llama a la entidad por su número oficial.</footer>
+</main>
+
+<script>
+const NIVELES = {
+  "ALTO": {
+    titulo: "Muy probable estafa", color: "var(--alto)",
+    consejo: "No abras el enlace, no respondas y no pagues. Si ya diste tus datos, llama ahora a tu banco al número que figura en tu tarjeta.",
+  },
+  "MEDIO": {
+    titulo: "Sospechoso", color: "var(--medio)",
+    consejo: "No hagas nada todavía. Comunícate con la persona o entidad por un número que ya conozcas, no por el del mensaje.",
+  },
+  "BAJO": {
+    titulo: "Algo que revisar", color: "var(--bajo)",
+    consejo: "Encontramos una señal leve, que también aparece en mensajes legítimos. Si no esperabas este mensaje, verifícalo antes de actuar.",
+  },
+  "SIN SEÑALES": {
+    titulo: "No encontramos señales", color: "var(--nada)",
+    consejo: "Eso no garantiza que sea seguro. Si te pide dinero, claves o códigos, verifícalo por un canal oficial.",
+  },
+};
+const EJEMPLO = "BCP: su cuenta fue bloqueada. Verifique sus datos en 24 horas: bcp-seguridad-pe.top";
+const $ = (id) => document.getElementById(id);
+
+function mostrar(datos) {
+  const nivel = NIVELES[datos.nivel];
+  $("titulo").textContent = nivel.titulo;
+  $("puntaje").textContent = datos.puntaje;
+  $("consejo").textContent = nivel.consejo;
+  $("resultado").style.setProperty("--color", nivel.color);
+  // textContent escribe todo como texto: un mensaje malicioso no puede ejecutar código aquí.
+  $("motivos").replaceChildren(...datos.motivos.map((motivo) => {
+    const li = document.createElement("li");
+    li.textContent = motivo;
+    return li;
+  }));
+  $("bloque-motivos").hidden = datos.motivos.length === 0;
+  $("resultado").hidden = false;
+  $("resultado").scrollIntoView({ block: "nearest" });
+}
+
+$("formulario").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  $("error").textContent = "";
+  $("resultado").hidden = true;
+  $("boton").disabled = true;
+  try {
+    const respuesta = await fetch("/api/analizar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mensaje: $("mensaje").value }),
+    });
+    if (!respuesta.ok) throw new Error();
+    mostrar(await respuesta.json());
+  } catch {
+    $("error").textContent = "No pudimos revisar el mensaje. Inténtalo de nuevo en un momento.";
+  } finally {
+    $("boton").disabled = false;
+  }
+});
+
+$("ejemplo").addEventListener("click", () => {
+  $("mensaje").value = EJEMPLO;
+  $("formulario").requestSubmit();
+});
+</script>
+</body>
+</html>
