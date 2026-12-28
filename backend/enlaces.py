@@ -8,7 +8,12 @@ from rapidfuzz.distance import OSA
 from marcas import ACORTADORES, GANCHOS, MARCAS
 
 # Usa la lista de terminaciones que trae la librería, sin conectarse a internet.
-extraer = tldextract.TLDExtract(suffix_list_urls=())
+extraer_partes = tldextract.TLDExtract(suffix_list_urls=())
+
+
+def extraer(enlace):
+    """Separa el dominio. Los navegadores leen "\\" como "/", así que aquí también."""
+    return extraer_partes(enlace.replace("\\", "/"))
 
 
 def dominio_real(enlace):
@@ -93,9 +98,9 @@ def desarmar(enlace):
     'https://viabcp.com@malo.top/login' -> 'https://' resto, 'viabcp.com@' disfraz,
     'malo.top' real, '/login' resto. Al unir las partes sale el enlace original.
     """
-    # Tres trozos: "https://", la dirección (hasta la primera /, ? o #) y lo demás.
+    # Tres trozos: "https://", la dirección (hasta la primera /, \, ? o #) y lo demás.
     inicio, direccion, final = re.match(
-        r"((?:[\w+.\-]+:)?//)?([^/?#]*)(.*)", enlace, re.DOTALL
+        r"((?:[\w+.\-]+:)?[/\\]{2})?([^/\\?#]*)(.*)", enlace, re.DOTALL
     ).groups(default="")
 
     dominio = dominio_real(enlace)

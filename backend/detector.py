@@ -27,7 +27,8 @@ PALABRA = r"[^\W\d_]+:(?=[^\s/])|\S+"
 
 def es_correo(palabra):
     """'ana@gmail.com' es un correo; 'viabcp.com@malo.top' es un enlace disfrazado."""
-    if "@" not in palabra or "://" in palabra:
+    # Un correo no lleva "://" ni "\".
+    if "@" not in palabra or "://" in palabra or "\\" in palabra:
         return False
     izquierda = palabra.partition("@")[0]
     partes = extraer(izquierda)

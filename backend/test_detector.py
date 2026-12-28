@@ -37,6 +37,8 @@ def test_un_consejo_no_pide_datos(mensaje):
 @pytest.mark.parametrize("mensaje, señal, puntaje", [
     ("viabcp.com@malo.top/login", "arroba", 50),
     ("viabcp.com@malo.top", "arroba", 50),
+    (r"https://malo.top\@viabcp.com", "arroba", 50),
+    (r"malo.top\@viabcp.com", "arroba", 50),
     ("a:viabcp-seguro.top", "imitacion", 60),
 ])
 def test_enlaces_disfrazados(mensaje, señal, puntaje):
@@ -76,6 +78,8 @@ def test_los_fragmentos_forman_el_mensaje_original(mensaje):
     # Sin disfraz: "www." es normal, y aquí la imitación es el propio dominio.
     ("https://www.bcp-seguridad-pe.top/x", "bcp-seguridad-pe.top", ""),
     ("bit.ly/abc", "bit.ly", ""),
+    # Los navegadores leen "\" como "/": esto lleva a malo.top, no a viabcp.com.
+    (r"https://malo.top\@viabcp.com", "malo.top", ""),
 ])
 def test_desarmar_un_enlace(enlace, real, disfraz):
     partes = desarmar(enlace)["partes"]
