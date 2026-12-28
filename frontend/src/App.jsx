@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Resultado from "./Resultado.jsx";
 
 const EJEMPLO =
   "BCP: su cuenta fue bloqueada. Verifique sus datos en 24 horas: bcp-seguridad-pe.top";
@@ -84,11 +85,7 @@ export default function App() {
 
       {/* aria-live: los lectores de pantalla leen el resultado cuando aparece. */}
       <div aria-live="polite">
-        {resultado && (
-          <p>
-            {resultado.nivel}: {resultado.puntaje}/100
-          </p>
-        )}
+        {resultado && <Resultado datos={resultado} />}
       </div>
 
       <footer className="mt-9 text-[0.9rem] text-suave">
