@@ -1,7 +1,7 @@
 """Une el análisis de enlaces y de texto en un puntaje de 0 a 100."""
 import re
 
-from enlaces import analizar_enlace, extraer, revisar_marca
+from enlaces import analizar_enlace, desarmar, extraer, revisar_marca
 from texto import analizar_texto
 
 # Cuánto pesa cada señal. Más puntos = más raro en un mensaje legítimo.
@@ -109,8 +109,12 @@ def analizar_mensaje(mensaje):
         for inicio, fin in tramos
     ]
 
+    desarmados = []  # solo los enlaces sospechosos, sin repetir
     for enlace, inicio, fin in enlaces:
-        for tipo, explicacion in analizar_enlace(enlace):
+        señales_enlace = analizar_enlace(enlace)
+        if señales_enlace and desarmar(enlace) not in desarmados:
+            desarmados.append(desarmar(enlace))
+        for tipo, explicacion in señales_enlace:
             motivos.append((tipo, explicacion))
             marcas.append((tipo, explicacion, inicio, fin))
 
@@ -123,6 +127,7 @@ def analizar_mensaje(mensaje):
         "nivel": nivel(puntaje),
         "motivos": [explicacion for _, explicacion in motivos],
         "fragmentos": fragmentar(mensaje, marcas),
+        "enlaces": desarmados,
     }
 
 

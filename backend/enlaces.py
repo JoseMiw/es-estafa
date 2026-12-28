@@ -85,3 +85,37 @@ def analizar_enlace(enlace):
         )
 
     return señales
+
+
+def desarmar(enlace):
+    """Parte el enlace para mostrar cuál es la web real y qué es un disfraz.
+
+    'https://viabcp.com@malo.top/login' -> 'https://' resto, 'viabcp.com@' disfraz,
+    'malo.top' real, '/login' resto. Al unir las partes sale el enlace original.
+    """
+    # Tres trozos: "https://", la dirección (hasta la primera /, ? o #) y lo demás.
+    inicio, direccion, final = re.match(
+        r"((?:[\w+.\-]+:)?//)?([^/?#]*)(.*)", enlace, re.DOTALL
+    ).groups(default="")
+
+    dominio = dominio_real(enlace)
+    antes, encontrado, despues = direccion.lower().rpartition(dominio)
+    corte = len(antes)
+    previo = direccion[:corte]  # lo que va antes del dominio real
+
+    # Es disfraz si tiene una @ o el nombre de una marca. "www." no lo es.
+    palabras = set(re.split(r"[.\-]", previo.lower()))
+    usa_marca = any(palabras & datos["nombres"] for datos in MARCAS.values())
+    tipo_previo = "disfraz" if "@" in previo or usa_marca else "resto"
+
+    partes = [
+        (inicio, "resto"),
+        (previo, tipo_previo),
+        (direccion[corte:corte + len(encontrado)], "real"),
+        (direccion[corte + len(encontrado):] + final, "resto"),
+    ]
+    return {
+        "dominio": dominio,
+        "acortado": dominio in ACORTADORES,
+        "partes": [{"texto": texto, "tipo": tipo} for texto, tipo in partes if texto],
+    }
