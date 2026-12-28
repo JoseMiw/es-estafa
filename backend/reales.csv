@@ -1,10 +1,20 @@
-tipo,origen,mensaje
-legitimo,real,"SE INFORMA QUE DEL 27 AL 30 DE DICIEMBRE SE PREVE EL INCREMENTO DE TEMPERATURA NOCTURNA DE MODERADA A EXTREMA INTENSIDAD. DEFENSA CIVIL, TAREA DE TODOS"
-legitimo,real,"Use verification code 000000 for Microsoft authentication."
-legitimo,real,"Ya puedes pagar tu recibo facil! Genera y descarga el QR Entel x AppMiEntel o usa tu Nro en YAPE, App/Web de tu banco: www.entel.pe/pagos"
-legitimo,real,"UPN: Si tienes inconvenientes para pagar desde la app de Interbank, utiliza nuestros otros canales oficiales: https://cutt.ly/oyEOlmgn"
-legitimo,real,"Tu código de seguridad de Discord es: 000000"
-dudoso,real,"[NOMBRE], ultimo dia hasta las 5PM. Cancela tu deuda con ALFIN BANCO con pago unico de S/290. Comunicate al [TELEFONO]."
-legitimo,real,"#ERM2026 Capacitate como miembro de mesa, elector o personero en la oficina de la ONPE de tu distrito o en https://capacitate.onpe.gob.pe/ciudadano/portal"
-dudoso,real,"Galactico! Recarga HOY desde S/20 y recibe hasta S/2000 en Freebet + 200 Giros Gratis. No te lo pierdas! > cutt.ly/itXJMCIg"
-legitimo,real,"LA TINKA. Tu codigo de activacion es 00000"
+tipo,origen,mensaje,fuente
+legitimo,real,"SE INFORMA QUE DEL 27 AL 30 DE DICIEMBRE SE PREVE EL INCREMENTO DE TEMPERATURA NOCTURNA DE MODERADA A EXTREMA INTENSIDAD. DEFENSA CIVIL, TAREA DE TODOS",
+legitimo,real,Use verification code 000000 for Microsoft authentication.,
+legitimo,real,"Ya puedes pagar tu recibo facil! Genera y descarga el QR Entel x AppMiEntel o usa tu Nro en YAPE, App/Web de tu banco: www.entel.pe/pagos",
+legitimo,real,"UPN: Si tienes inconvenientes para pagar desde la app de Interbank, utiliza nuestros otros canales oficiales: https://cutt.ly/oyEOlmgn",
+legitimo,real,Tu código de seguridad de Discord es: 000000,
+dudoso,real,"[NOMBRE], ultimo dia hasta las 5PM. Cancela tu deuda con ALFIN BANCO con pago unico de S/290. Comunicate al [TELEFONO].",
+legitimo,real,"#ERM2026 Capacitate como miembro de mesa, elector o personero en la oficina de la ONPE de tu distrito o en https://capacitate.onpe.gob.pe/ciudadano/portal",
+dudoso,real,Galactico! Recarga HOY desde S/20 y recibe hasta S/2000 en Freebet + 200 Giros Gratis. No te lo pierdas! > cutt.ly/itXJMCIg,
+legitimo,real,LA TINKA. Tu codigo de activacion es 00000,
+estafa,publicado,Correos Notificación: Su paquete no puede llegar debido a una dirección incorrecta. Actualice su dirección dentro de las 24 horas o su artículo será devuelto y reenviado a su cargo: https://serpost-gob.com/i,https://larepublica.pe/sociedad/2024/06/26/alertan-nueva-modalidad-de-estafa-usan-nombre-de-serpost-para-robar-datos-personales-616252
+estafa,publicado,Serpost， Por favor actualice su informacion de direccion dentro de 24 horas o perderemos su articulo: https://qrco.de/bfI0HV,https://m.panamericana.pe/tecnologia/419579-cuidado-estafa-sms-mensaje-debes-abrir-vaciar-cuentas-segundos
+estafa,publicado,"SAT Lima, hemos detectado que tiene una multa de tránsito. Por favor, verifique el monto y páguelo: https://satlimay.top/pe",https://elcomercio.pe/lima/ciberdelincuentes-se-hacen-pasar-por-la-sutran-y-el-sat-para-robar-datos-financieros-mediante-correos-y-sms-noticia/
+estafa,publicado,"Estimado usuario de Yape, tienes 11.548 puntos que están por caducar. Canjéalos ahora por regalos",https://elcomercio.pe/lima/sms-con-enlaces-fraudulentos-que-toman-el-control-de-tu-celular-y-roban-tus-datos-bancarios-asi-funciona-esta-modalidad-de-estafa-noticia/
+estafa,publicado,"Hola soy agencia de la empresa You Tube solo te gusta y captura de pantalla, te pago comisión",https://andina.pe/agencia/noticia-cuidado-falsas-ofertas-trabajo-whatsapp-esconden-estafas-y-robo-datos-943933.aspx
+estafa,publicado,"El trabajo es simple, todo lo que necesita hacer es darle me gusta y seguir los videos de los bloggers de Youtube, luego le pagan al menos 200-500 soles por día, ¿está interesado en saber cómo funciona nuestro trabajo?",https://andina.pe/agencia/noticia-cuidado-falsas-ofertas-trabajo-whatsapp-esconden-estafas-y-robo-datos-943933.aspx
+estafa,publicado,"Hola, soy [NOMBRE] de la tienda online ""Google Maps"". Tengo un buen trabajo a tiempo parcial, ¿necesitas saberlo?",https://rpp.pe/tecnologia/whatsapp/quieres-un-trabajo-de-medio-tiempo-en-linea-como-funciona-la-estafa-de-google-maps-que-se-propaga-por-whatsapp-noticia-1490854
+estafa,publicado,Nuestra empresa busca a un usuario de redes sociales para un puesto de trabajo a tiempo parcial que no interferirá con su trabajo actual,https://rpp.pe/tecnologia/whatsapp/quieres-un-trabajo-de-medio-tiempo-en-linea-como-funciona-la-estafa-de-google-maps-que-se-propaga-por-whatsapp-noticia-1490854
+estafa,publicado,"Querida, el código de verificación fue exitoso, ¡ahora puedes unirte oficialmente a nosotros para trabajar juntos! Con el fin de facilitar futuros contactos laborales y liquidación de salarios. Ahora debes completar el siguiente formulario de solicitud de admisión. Por favor complete la información verdadera y válida cuidadosamente, banco: cuenta: Nombre: cci: edad: Profesión: Bancos recomendados: bcp, Interbank, Scotiabank, bbva",https://rpp.pe/tecnologia/whatsapp/quieres-un-trabajo-de-medio-tiempo-en-linea-como-funciona-la-estafa-de-google-maps-que-se-propaga-por-whatsapp-noticia-1490854
+estafa,publicado,"Bienvenidos, de hecho, somos una empresa que trabaja con muchos YouTuber que están dispuestos a pagar para aumentar su popularidad. Por lo tanto, estamos reclutando toneladas de empleados para que les gusten y se suscriban a nuestra página de YouTube y reciban un pago de 28 soles al instante",https://www.infobae.com/peru/2023/06/29/tiktok-y-youtube-pnp-advierte-sobre-nueva-estafa-piramidal-dinero-por-like/
