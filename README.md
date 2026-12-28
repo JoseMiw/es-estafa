@@ -27,18 +27,23 @@ Usa reglas y no un modelo de inteligencia artificial, para que cada resultado se
 
 ## Qué tan bien acierta
 
-**La primera vez que lo probé con estafas reales, detectó 1 de 10.** Eso me llevó a mejorar las reglas.
+**En la prueba final, con 10 estafas reales que no usé para ajustar las reglas, detectó 5 de 10.** En la primera prueba con estafas reales había detectado 1 de 10.
 
 | Mensajes | Estafas detectadas | Falsas alarmas |
 |---|---|---|
 | 30 inventados, antes de ajustar las reglas | 10 de 15 | 3 de 15 |
 | 17 reales, antes de mejorar las reglas | 1 de 10 | 0 de 7 |
+| 10 estafas reales nuevas, con las reglas mejoradas | **5 de 10** | No se midió |
 
 Después de la primera medición ajusté las reglas con esos mismos 30 mensajes, y ahora los clasifica todos bien. La prueba con mensajes reales mostró el problema: las reglas aprendieron las frases que yo inventé, no las que usan los estafadores (sobreajuste).
 
-Las 10 estafas reales salen de noticias peruanas de 2023 a 2026; la fuente de cada una está en `backend/reales.csv`. Son pocas y 6 son ofertas de trabajo falsas, así que el resultado es solo una primera idea.
+Las 10 estafas de la primera prueba real salen de noticias peruanas de 2023 a 2026; la fuente de cada una está en `backend/reales.csv`. De ellas, 6 son ofertas de trabajo falsas.
 
-Con las reglas mejoradas detecta 9 de esas 10, pero ese número tampoco es una prueba justa, porque las mejoré mirando esos mismos mensajes. Falta medir con estafas nuevas.
+Con las reglas mejoradas detecta 9 de esas 10, pero ese número tampoco es una prueba justa, porque las mejoré mirando esos mismos mensajes.
+
+Por eso busqué otras 10 (`backend/prueba_final.csv`) y las medí una sola vez, sin volver a tocar las reglas. Detectó las que imitaban el dominio de un banco o regalaban un bono. Se le escaparon las que piden un código de WhatsApp, un premio de supermercado, un falso retiro de EsSalud y un SMS del BCP con un enlace acortado.
+
+Son pocos mensajes, así que el resultado es solo una idea aproximada.
 
 **Límites conocidos:**
 
@@ -89,6 +94,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 python evaluar.py
 python evaluar.py reales.csv
+python evaluar.py prueba_final.csv
 ```
 
 `pytest` comprueba que las reglas sigan funcionando. `evaluar.py` cuenta los aciertos y las falsas alarmas.
