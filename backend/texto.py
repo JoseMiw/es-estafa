@@ -21,7 +21,16 @@ SEÑALES = {
     ),
     "trabajo_falso": (
         "Ofrece dinero fácil por un trabajo muy simple",
-        [r"\bdando likes?\b", r"\bgan[ae] s/ ?[\d.,]+ (diarios|al dia|por dia)\b"],
+        [
+            r"\bdando likes?\b",
+            r"\bgan[ae] s/ ?[\d.,]+ (diarios|al dia|por dia)\b",
+            # Pagar por dar "me gusta": "solo dale like y te pago".
+            r"\b(dar(le)?|dale|solo) (un )?(likes?|[mt]e gusta)\b"
+            r"[^.]{0,120}\b(pag|comision|gan|soles)",
+            r"\b(pag|gan)\w*[^.]{0,40}\bsoles (diarios|al dia|por dia|al instante)\b",
+            # Ofertas que nadie pidió: "tengo un trabajo a tiempo parcial".
+            r"\b(tengo|tenemos|busc|ofrec)\w*[^.]{0,80}\b(tiempo parcial|medio tiempo)\b",
+        ],
     ),
     "inversion_falsa": (
         "Promete ganancias seguras: ninguna inversión real puede hacerlo",
@@ -31,6 +40,16 @@ SEÑALES = {
         "Quiere que le pases un código: podría robarte una cuenta",
         [r"\bpor error\b[^.]{0,20}\bcodigo\b", r"\bcodigo\b[^.]{0,30}\bpor error\b"],
     ),
+    "multa": (
+        "Te habla de una multa y te pide pagarla: revísala en la web oficial",
+        # [\s\S] sí pasa de una oración a otra: "tiene una multa. Páguela aquí".
+        [r"\b(multa|papeleta|infraccion)\b[\s\S]{0,80}\b(pag[aeu]|regulari[cz])"],
+    ),
+    "puntos": (
+        "Dice que vas a perder unos puntos para que entres rápido",
+        # "Tus puntos vencen el 31 de enero" es normal: por eso exige "por vencer".
+        [r"\bpuntos\b[^.]{0,40}\b(por|punto de) (caducar|vencer|expirar)\b"],
+    ),
     "urgencia": (
         "Te apura o te asusta para que no lo pienses",
         [
@@ -38,7 +57,7 @@ SEÑALES = {
             r"\binmediat",
             r"\bultimo aviso\b",
             r"\bhoy mismo\b",
-            r"\ben (las proximas )?\d+ (horas|minutos)\b",
+            r"\b(en|dentro de) (las )?(proximas )?\d+ (horas|minutos)\b",
             r"\b(bloquead|suspendid)[oa]s?\b",
         ],
     ),

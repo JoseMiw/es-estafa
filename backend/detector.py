@@ -13,8 +13,10 @@ PUNTOS = {
     "inversion_falsa": 40,
     "trabajo_falso": 35,
     "pago_previo": 35,
+    "multa": 35,
     "pide_datos": 30,
     "premio": 25,
+    "puntos": 25,
     "urgencia": 20,
     "acortado": 15,
 }
@@ -35,6 +37,10 @@ def es_correo(palabra):
     parece_web = partes.domain and partes.suffix
     # Si antes de la @ hay una web con nombre de marca, es un disfraz.
     return not (parece_web and revisar_marca(izquierda)[0] != "sin_marca")
+
+
+# Señales normales cuando el mensaje solo lleva a páginas oficiales.
+NORMALES_EN_OFICIAL = {"pide_datos", "multa", "puntos"}
 
 
 def separar_enlaces(mensaje):
@@ -99,9 +105,9 @@ def analizar_mensaje(mensaje):
 
     señales = analizar_texto(texto)
 
-    # Que una página oficial te pida ingresar tu clave es normal.
+    # Que una página oficial te pida ingresar tu clave o pagar una multa es normal.
     if enlaces and all(revisar_marca(e)[0] == "oficial" for e, _, _ in enlaces):
-        señales = [s for s in señales if s[0] != "pide_datos"]
+        señales = [s for s in señales if s[0] not in NORMALES_EN_OFICIAL]
 
     motivos = [(tipo, explicacion) for tipo, explicacion, _ in señales]
     marcas = [
