@@ -2,6 +2,16 @@
 import re
 import unicodedata
 
+# Va antes de un verbo como "confirme" y decide si la frase cuenta como señal:
+#   "si no confirma su clave..." es una amenaza: cuenta.
+#   "no comparta su clave", "no debes compartir..." son consejos: no cuentan.
+# "Si no compartiste tu código..." también es normal, por eso se exceptúa "compart".
+NO_ES_CONSEJO = (
+    r"(?:(?<=\bsi no )(?!compart)"
+    r"|(?<!\bno )(?<!\bnunca )"
+    r"(?<!\bno debe )(?<!\bno debes )(?<!\bnunca debe )(?<!\bnunca debes ))"
+)
+
 # Cada señal tiene: la explicación para la persona y los patrones que la activan.
 # Los patrones van sin tildes y en minúsculas, igual que el texto ya limpio.
 SEÑALES = {
@@ -46,8 +56,7 @@ SEÑALES = {
         "Te pide claves o datos personales",
         [
             # Una acción y, poco después, un dato delicado: "verifique sus datos".
-            # (?<!no ) y (?<!nunca ) evitan consejos como "no comparta su clave".
-            r"(?<!no )(?<!nunca )\b(ingres|verifi|confirm|actuali|envi|valid|compart)\w*"
+            NO_ES_CONSEJO + r"\b(ingres|verifi|confirm|actuali|envi|valid|compart)\w*"
             # Exige "tu/su": "sus datos" sí; "los datos de la factura" no.
             r"[^.]{0,30}\b(tus?|sus?) (clave|contrasena|datos|tarjeta|codigo|pin)\b",
         ],
