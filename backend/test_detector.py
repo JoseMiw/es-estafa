@@ -92,3 +92,30 @@ def test_solo_se_desarman_los_enlaces_sospechosos():
     mensaje = "Mira viabcp.com, bcp-x.top y otra vez bcp-x.top"
     enlaces = analizar_mensaje(mensaje)["enlaces"]
     assert [e["dominio"] for e in enlaces] == ["bcp-x.top"]
+
+
+# Escritos para esta prueba: no copian los mensajes de reales.csv.
+@pytest.mark.parametrize("mensaje, señal", [
+    ("Actualice su pedido dentro de las próximas 12 horas", "urgencia"),
+    ("Solo dale like a unas fotos y te pago por Yape", "trabajo_falso"),
+    ("Te pagamos hasta 150 soles por día desde tu casa", "trabajo_falso"),
+    ("Ofrecemos un puesto de medio tiempo, escríbeme", "trabajo_falso"),
+    ("Registra una papeleta pendiente. Pague en papeletas-lima.top", "multa"),
+    ("Tus 5,300 puntos están a punto de vencer", "puntos"),
+    ("Mira qrco.de/abc", "acortado"),
+    ("Entra a sat-lima.top", "imitacion"),
+])
+def test_señales_de_estafas_reales(mensaje, señal):
+    assert señal in tipos(mensaje)
+
+
+@pytest.mark.parametrize("mensaje", [
+    "Me gusta ese polo, te pago mañana",
+    "Mi hermana trabaja a tiempo parcial en una tienda",
+    "Tiene una papeleta pendiente. Pague en https://www.sat.gob.pe",
+    "Me pusieron una multa por estacionarme mal",
+    "Tus puntos vencen el 31 de enero. Canjéalos en tienda",
+    "Consulta tu trámite en www.satt.gob.pe",
+])
+def test_mensajes_normales_parecidos(mensaje):
+    assert analizar_mensaje(mensaje)["puntaje"] == 0
