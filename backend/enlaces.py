@@ -47,6 +47,10 @@ def revisar_marca(enlace):
         if dominio in datos["oficiales"]:
             return "oficial", marca
 
+    # Solo el Estado puede usar .gob.pe: así no acusamos a otras entidades reales.
+    if dominio.endswith(".gob.pe"):
+        return "oficial", "Estado"
+
     # 2. No es oficial. ¿Usa el nombre de una marca?
     palabras = set(re.split(r"[.\-]", extraer(enlace).fqdn.lower()))
     for marca, datos in MARCAS.items():

@@ -9,6 +9,7 @@ MARCAS = {
     "Yape": {"nombres": {"yape"}, "oficiales": {"yape.com.pe"}},
     "Plin": {"nombres": {"plin"}, "oficiales": {"plin.pe"}},
     "SUNAT": {"nombres": {"sunat"}, "oficiales": {"sunat.gob.pe"}},
+    "SAT": {"nombres": {"sat", "satlima"}, "oficiales": {"sat.gob.pe"}},
     "RENIEC": {"nombres": {"reniec"}, "oficiales": {"reniec.gob.pe"}},
     "Serpost": {"nombres": {"serpost"}, "oficiales": {"serpost.com.pe"}},
 }
@@ -22,5 +23,5 @@ GANCHOS = {
 # Servicios que esconden el destino real de un enlace.
 ACORTADORES = {
     "bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "ow.ly",
-    "rebrand.ly", "shorturl.at", "goo.gl",
+    "rebrand.ly", "shorturl.at", "goo.gl", "qrco.de",
 }
