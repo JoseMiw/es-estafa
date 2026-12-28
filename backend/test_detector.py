@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from detector import analizar_mensaje
+from enlaces import desarmar
 
 
 def tipos(mensaje):
@@ -66,3 +67,24 @@ def mensajes_de_los_csv():
 def test_los_fragmentos_forman_el_mensaje_original(mensaje):
     fragmentos = analizar_mensaje(mensaje)["fragmentos"]
     assert "".join(f["texto"] for f in fragmentos) == mensaje
+
+
+@pytest.mark.parametrize("enlace, real, disfraz", [
+    ("https://viabcp.com@malo.top/login", "malo.top", "viabcp.com@"),
+    ("https://viabcp.com.malo.top:8080/a?b=c@d.com", "malo.top", "viabcp.com."),
+    ("HTTPS://YAPE.Soporte-Clientes.com", "Soporte-Clientes.com", "YAPE."),
+    # Sin disfraz: "www." es normal, y aquí la imitación es el propio dominio.
+    ("https://www.bcp-seguridad-pe.top/x", "bcp-seguridad-pe.top", ""),
+    ("bit.ly/abc", "bit.ly", ""),
+])
+def test_desarmar_un_enlace(enlace, real, disfraz):
+    partes = desarmar(enlace)["partes"]
+    assert "".join(p["texto"] for p in partes) == enlace
+    assert "".join(p["texto"] for p in partes if p["tipo"] == "real") == real
+    assert "".join(p["texto"] for p in partes if p["tipo"] == "disfraz") == disfraz
+
+
+def test_solo_se_desarman_los_enlaces_sospechosos():
+    mensaje = "Mira viabcp.com, bcp-x.top y otra vez bcp-x.top"
+    enlaces = analizar_mensaje(mensaje)["enlaces"]
+    assert [e["dominio"] for e in enlaces] == ["bcp-x.top"]
