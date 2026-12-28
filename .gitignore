@@ -1,0 +1,14 @@
+# Notas privadas para Claude Code
+CLAUDE.md
+.claude/
+
+# Python
+__pycache__/
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# Claves y configuración local
+.env
