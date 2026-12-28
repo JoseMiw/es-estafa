@@ -13,8 +13,8 @@ Pega un SMS, WhatsApp o enlace sospechoso y la web te dice si parece estafa **y 
 ## Cómo funciona
 
 1. **Separa los enlaces del texto.**
-2. **Busca señales en el texto** con reglas (expresiones regulares): urgencia, premios, pedido de claves, pagos por adelantado, falsos familiares, trabajos falsos, inversiones milagrosas y códigos ajenos.
-3. **Revisa cada enlace** sin abrirlo: lo compara con los dominios oficiales de 10 marcas, y detecta acortadores y arrobas engañosas.
+2. **Busca señales en el texto** con reglas (expresiones regulares): urgencia, premios, pedido de claves, pagos por adelantado, falsos familiares, trabajos falsos, inversiones milagrosas, códigos ajenos, multas falsas y puntos por vencer.
+3. **Revisa cada enlace** sin abrirlo: lo compara con los dominios oficiales de 11 marcas, y detecta acortadores y arrobas engañosas.
 4. **Suma los puntos** de cada tipo de señal. Desde 25 es sospechoso y desde 60, muy probable estafa.
 
 Usa reglas y no un modelo de inteligencia artificial, para que cada resultado se pueda explicar.
@@ -27,18 +27,23 @@ Usa reglas y no un modelo de inteligencia artificial, para que cada resultado se
 
 ## Qué tan bien acierta
 
-Todavía no se puede afirmar cuánto acierta con estafas reales:
+**La primera vez que lo probé con estafas reales, detectó 1 de 10.** Eso me llevó a mejorar las reglas.
 
 | Mensajes | Estafas detectadas | Falsas alarmas |
 |---|---|---|
 | 30 inventados, antes de ajustar las reglas | 10 de 15 | 3 de 15 |
-| 7 SMS reales legítimos | Aún no hay estafas reales | 0 de 7 |
+| 17 reales, antes de mejorar las reglas | 1 de 10 | 0 de 7 |
 
-Después ajusté las reglas con esos mismos 30 mensajes y ahora los clasifica todos bien. Ese resultado no demuestra que funcione con mensajes nuevos, por eso no está en la tabla.
+Después de la primera medición ajusté las reglas con esos mismos 30 mensajes, y ahora los clasifica todos bien. La prueba con mensajes reales mostró el problema: las reglas aprendieron las frases que yo inventé, no las que usan los estafadores (sobreajuste).
+
+Las 10 estafas reales salen de noticias peruanas de 2023 a 2026; la fuente de cada una está en `backend/reales.csv`. Son pocas y 6 son ofertas de trabajo falsas, así que el resultado es solo una primera idea.
+
+Con las reglas mejoradas detecta 9 de esas 10, pero ese número tampoco es una prueba justa, porque las mejoré mirando esos mismos mensajes. Falta medir con estafas nuevas.
 
 **Límites conocidos:**
 
-- Solo conoce las 10 marcas de su lista.
+- Solo conoce las 11 marcas de su lista.
+- Una oferta real de trabajo a medio tiempo puede dar una falsa alarma.
 - Algunos consejos legítimos, como "No le compartas a nadie tu clave", dan una falsa alarma.
 - Una estafa escrita de una forma que las reglas no contemplan puede pasar sin señales.
 
