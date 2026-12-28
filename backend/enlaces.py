@@ -7,8 +7,9 @@ from rapidfuzz.distance import OSA
 
 from marcas import ACORTADORES, GANCHOS, MARCAS
 
-# Usa la lista de terminaciones que trae la librería, sin conectarse a internet.
-extraer_partes = tldextract.TLDExtract(suffix_list_urls=())
+# Usa la lista de terminaciones que trae la librería, sin conectarse a internet
+# ni guardar archivos (Vercel no lo permite).
+extraer_partes = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
 
 
 def extraer(enlace):
