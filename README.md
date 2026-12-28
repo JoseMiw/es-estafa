@@ -2,8 +2,6 @@
 
 Pega un SMS, WhatsApp o enlace sospechoso y la web te dice si parece estafa **y por qué**. Está pensada para Perú: reconoce imitaciones de bancos, Yape, Plin, SUNAT, RENIEC y Serpost.
 
-<img src="docs/captura.png" alt="Resultado de un mensaje que imita al BCP: 100 de 100, con las partes sospechosas subrayadas y el enlace separado en disfraz y web real" width="560">
-
 ## Qué hace
 
 - **Subraya las partes sospechosas** del mensaje. Al tocarlas, explica el truco.
