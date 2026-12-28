@@ -20,6 +20,22 @@ PUNTOS = {
 }
 
 
+# Una "palabra" es todo lo que va entre espacios. Pero si empieza con letras y dos
+# puntos ("a:pagina.top"), "a:" se separa para poder ver el enlace. "https://" no.
+PALABRA = r"[^\W\d_]+:(?=[^\s/])|\S+"
+
+
+def es_correo(palabra):
+    """'ana@gmail.com' es un correo; 'viabcp.com@malo.top' es un enlace disfrazado."""
+    if "@" not in palabra or "://" in palabra:
+        return False
+    izquierda = palabra.partition("@")[0]
+    partes = extraer(izquierda)
+    parece_web = partes.domain and partes.suffix
+    # Si antes de la @ hay una web con nombre de marca, es un disfraz.
+    return not (parece_web and revisar_marca(izquierda)[0] != "sin_marca")
+
+
 def separar_enlaces(mensaje):
     """Devuelve (enlaces, texto sin los enlaces, posiciones).
 
@@ -27,12 +43,11 @@ def separar_enlaces(mensaje):
     del mensaje original está la letra i del texto.
     """
     enlaces, palabras, posiciones = [], [], []
-    for m in re.finditer(r"\S+", mensaje):  # \S+ es cada palabra, sin espacios
+    for m in re.finditer(PALABRA, mensaje):
         palabra = m.group()
         limpia = palabra.strip(".,;:!?¡¿()\"'<>")
-        es_correo = "@" in limpia and "://" not in limpia
         partes = extraer(limpia)
-        if partes.domain and partes.suffix and not es_correo:
+        if partes.domain and partes.suffix and not es_correo(limpia):
             inicio = m.start() + palabra.index(limpia)
             enlaces.append((limpia, inicio, inicio + len(limpia)))
         else:
